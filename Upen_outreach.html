@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upen Patel - Outreach Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #090B0F;
+  --bg2: #0F1218;
+  --bg3: #151820;
+  --surface: #1A1D26;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.04);
+  --violet: #7C6FE8;
+  --violet-soft: rgba(124,111,232,0.12);
+  --violet-mid: rgba(124,111,232,0.25);
+  --cream: #EDE9E3;
+  --cream2: rgba(237,233,227,0.65);
+  --cream3: rgba(237,233,227,0.35);
+  --cream4: rgba(237,233,227,0.1);
+  --teal: #3DB89A;
+  --teal-soft: rgba(61,184,154,0.1);
+  --amber: #D4973F;
+  --red: #E05252;
+  --green: #4ADE80;
+  --green-soft: rgba(74,222,128,0.08);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Syne', system-ui, sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+html, body { height: 100%; overflow: hidden; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+}
+
+/* TOPBAR */
+.topbar {
+  flex-shrink: 0;
+  height: 52px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+.brand { font-family: var(--serif); font-size: 18px; color: var(--cream); }
+.brand span { color: var(--violet); }
+.topbar-center { text-align: center; }
+.topbar-center .name { font-size: 13px; font-weight: 600; color: var(--cream); }
+.topbar-center .role { font-family: var(--mono); font-size: 10px; color: var(--cream3); margin-top: 1px; }
+.topbar-status { display: flex; align-items: center; gap: 8px; }
+.pulse-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--teal);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+.topbar-status span { font-family: var(--mono); font-size: 9.5px; color: var(--teal); letter-spacing: 0.5px; }
+
+/* TABS */
+.tabs {
+  flex-shrink: 0;
+  height: 44px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: stretch;
+  padding: 0 28px;
+  gap: 4px;
+}
+.tab {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--cream3); cursor: pointer; border: none; background: none;
+  border-bottom: 2px solid transparent; padding: 0 12px; margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: var(--cream2); }
+.tab.active { color: var(--violet); border-bottom-color: var(--violet); }
+.badge {
+  font-family: var(--mono); font-size: 8px;
+  background: var(--cream4); color: var(--cream3);
+  border-radius: 10px; padding: 1px 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.tab.active .badge { background: var(--violet-soft); color: var(--violet); }
+
+/* MAIN */
+.main { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+
+/* PANELS */
+.panel { display: none; flex: 1; overflow: hidden; }
+.panel.active { display: flex; }
+
+/* ===== COMPANIES ===== */
+#panel-companies { flex-direction: row; }
+
+.co-sidebar {
+  width: 220px;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  flex-shrink: 0;
+  background: var(--bg2);
+}
+.sidebar-section-label {
+  font-family: var(--mono); font-size: 7px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--cream3); padding: 12px 14px 6px;
+}
+.sidebar-featured {
+  margin: 6px 8px; border-radius: 4px;
+  background: var(--violet-soft); border-left: 3px solid var(--violet);
+  padding: 10px 12px; cursor: pointer; transition: background 0.15s;
+}
+.sidebar-featured:hover { background: rgba(124,111,232,0.18); }
+.sidebar-featured.active { background: rgba(124,111,232,0.22); }
+.sf-eyebrow { font-family: var(--mono); font-size: 8px; color: var(--violet); letter-spacing: 1px; margin-bottom: 4px; }
+.sf-name { font-size: 13px; font-weight: 700; color: var(--cream); }
+.sf-sub { font-size: 10.5px; color: var(--cream3); margin-top: 2px; }
+
+.sidebar-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 14px; cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+.sidebar-item:hover { background: rgba(255,255,255,0.02); }
+.sidebar-item.active.t1 { border-left-color: var(--violet); background: rgba(124,111,232,0.06); }
+.sidebar-item.active.t2 { border-left-color: var(--teal); background: rgba(61,184,154,0.05); }
+.si-num { font-family: var(--mono); font-size: 9px; color: var(--cream3); min-width: 16px; padding-top: 1px; }
+.sidebar-item.active.t1 .si-num { color: var(--violet); }
+.sidebar-item.active.t2 .si-num { color: var(--teal); }
+.si-info { flex: 1; }
+.si-name { font-size: 11px; font-weight: 600; color: var(--cream2); }
+.si-sector { font-family: var(--mono); font-size: 9px; color: var(--cream3); margin-top: 1px; }
+
+.co-detail { flex: 1; overflow-y: auto; padding: 40px 44px; background: var(--bg); }
+.co-detail-view { display: none; }
+.co-detail-view.active { display: block; }
+
+.co-tier-eye { font-family: var(--mono); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.co-tier-eye.t1 { color: var(--violet); }
+.co-tier-eye.t2 { color: var(--teal); }
+.co-tier-eye.featured { color: var(--violet); }
+.co-company-name { font-family: var(--serif); font-size: 48px; line-height: 1.0; color: var(--cream); margin-bottom: 8px; }
+.co-sector { font-family: var(--mono); font-size: 9px; color: var(--cream3); padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+
+.co-numbers { display: flex; gap: 10px; margin-bottom: 24px; }
+.num-pill {
+  font-family: var(--mono); font-size: 10px; color: var(--teal);
+  background: var(--teal-soft); border: 1px solid rgba(61,184,154,0.2);
+  border-radius: 20px; padding: 4px 12px;
+}
+
+.co-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+.co-meta-block label { font-family: var(--mono); font-size: 7.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); display: block; margin-bottom: 8px; }
+.co-meta-block .titles li { font-size: 12.5px; color: var(--teal); list-style: none; padding: 3px 0; }
+.co-tmpl-letter { font-family: var(--serif); font-size: 52px; color: var(--cream4); line-height: 1; }
+.co-tmpl-name { font-family: var(--mono); font-size: 9px; color: var(--cream3); margin-top: 2px; }
+
+.co-context-card {
+  border-radius: 6px; padding: 22px 24px;
+  background: var(--bg2); border-top: 3px solid;
+}
+.co-context-card.t1 { border-top-color: var(--violet); }
+.co-context-card.t2 { border-top-color: var(--teal); }
+.co-context-card.featured { border-top-color: var(--violet); }
+.co-context-label { font-family: var(--mono); font-size: 7.5px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+.co-context-card.t1 .co-context-label { color: var(--violet); }
+.co-context-card.t2 .co-context-label { color: var(--teal); }
+.co-context-card.featured .co-context-label { color: var(--violet); }
+.co-context-body { font-family: var(--serif); font-size: 17px; font-weight: 300; color: var(--cream); line-height: 1.65; font-style: italic; }
+
+/* ===== SCRIPTS ===== */
+#panel-scripts { flex-direction: column; min-height: 0; overflow: hidden; }
+
+.scripts-head {
+  flex-shrink: 0; padding: 24px 32px 0;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+}
+.scripts-title { font-family: var(--serif); font-size: 26px; color: var(--cream); margin-bottom: 4px; }
+.scripts-title em { font-style: italic; }
+.scripts-sub { font-size: 11px; color: var(--cream3); margin-bottom: 16px; }
+.tmpl-choices { display: flex; gap: 0; }
+.tmpl-choice {
+  flex: 1; padding: 12px 16px; cursor: pointer;
+  border: 1px solid var(--border); border-bottom: none;
+  border-radius: 6px 6px 0 0; margin-right: 4px;
+  background: var(--bg); transition: background 0.15s, border-color 0.15s;
+}
+.tmpl-choice:last-child { margin-right: 0; }
+.tmpl-choice:hover { background: var(--bg3); }
+.tmpl-choice.active { background: var(--violet-soft); border-color: var(--violet-mid); }
+.tc-letter { font-family: var(--serif); font-size: 22px; font-weight: 300; color: var(--cream4); }
+.tmpl-choice.active .tc-letter { color: var(--violet); }
+.tc-name { font-family: var(--mono); font-size: 9px; color: var(--cream3); margin-top: 2px; }
+.tc-for { font-size: 8px; color: var(--cream3); font-weight: 400; margin-top: 2px; }
+
+.scripts-body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 32px 32px; background: var(--bg); }
+
+.conn-strip {
+  padding: 16px 18px; margin: 20px 0 16px;
+  border-left: 3px solid var(--violet);
+  background: var(--violet-soft); border-radius: 0 4px 4px 0;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.conn-strip-left { flex: 1; }
+.conn-label { font-family: var(--mono); font-size: 7.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); margin-bottom: 6px; }
+.conn-chars { font-family: var(--mono); font-size: 8.5px; color: var(--cream3); margin-bottom: 6px; }
+.conn-text { font-size: 12.5px; color: var(--cream2); line-height: 1.6; }
+
+.tmpl-panel { display: none; }
+.tmpl-panel.active { display: block; }
+.tmpl-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.tmpl-card-head {
+  background: var(--bg3); padding: 12px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tmpl-card-head-left { font-family: var(--mono); font-size: 9px; color: var(--cream3); }
+.tmpl-card-body { padding: 20px 22px; font-size: 13px; color: var(--cream2); line-height: 1.85; white-space: pre-wrap; }
+.tmpl-card-foot {
+  background: var(--bg3); padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+.tmpl-word-count { font-family: var(--mono); font-size: 9px; color: var(--cream3); }
+
+/* ===== REPLIES ===== */
+#panel-replies { flex-direction: column; min-height: 0; overflow: hidden; }
+.replies-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 32px 48px; }
+.replies-title { font-family: var(--serif); font-size: 26px; color: var(--cream); margin-bottom: 4px; }
+.replies-sub { font-size: 11px; color: var(--cream3); margin-bottom: 24px; }
+
+.reply-card { flex-shrink: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.reply-card + .reply-card { margin-top: 12px; }
+.reply-head {
+  background: var(--bg3); padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.reply-num { font-family: var(--mono); font-size: 9px; color: var(--violet); }
+.reply-situation { font-size: 13px; font-weight: 600; color: var(--cream); }
+.reply-body { padding: 16px 20px; font-size: 13px; color: var(--cream2); line-height: 1.85; white-space: pre-wrap; }
+.reply-foot { border-top: 1px solid var(--border); padding: 10px 18px; display: flex; justify-content: flex-end; }
+
+/* ===== WARM UP ===== */
+#panel-warmup { flex: 1; min-height: 0; overflow-y: auto; }
+.warmup-inner { padding: 28px 32px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wu-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.wu-card-head {
+  background: var(--bg3); padding: 12px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.wu-card-title { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); }
+.wu-card-body { padding: 20px 20px; }
+
+.wu-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; font-size: 12.5px; color: var(--cream2); line-height: 1.55; }
+.wu-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--violet); margin-top: 6px; flex-shrink: 0; }
+
+.kw-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border2); }
+.kw-row:last-child { border-bottom: none; }
+.kw-text { font-family: var(--mono); font-size: 10.5px; color: var(--teal); }
+
+.good-bad { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gb-col { padding: 12px; border-radius: 4px; }
+.gb-col.bad { background: rgba(224,82,82,0.06); border-left: 3px solid var(--red); }
+.gb-col.good { background: var(--green-soft); border-left: 3px solid var(--green); }
+.gb-label { font-family: var(--mono); font-size: 7.5px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.gb-col.bad .gb-label { color: var(--red); }
+.gb-col.good .gb-label { color: var(--green); }
+.gb-text { font-size: 11.5px; color: var(--cream2); line-height: 1.6; }
+
+.ai-prompt-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; font-family: var(--mono); font-size: 10.5px; color: var(--cream2); line-height: 1.7; white-space: pre-wrap; }
+
+/* COPY BUTTON */
+.copy-btn {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase;
+  background: var(--violet-soft); color: var(--violet);
+  border: 1px solid var(--violet-mid); padding: 7px 16px;
+  border-radius: 3px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.copy-btn:hover { background: var(--violet); color: white; border-color: var(--violet); }
+.copy-btn.copied { background: var(--green-soft); color: var(--green); border-color: rgba(74,222,128,0.25); }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">Ark<span>.</span></div>
+  <div class="topbar-center">
+    <div class="name">Upen Patel</div>
+    <div class="role">Network Security Engineer · IT Support · Digital Forensics</div>
+  </div>
+  <div class="topbar-status">
+    <div class="pulse-dot"></div>
+    <span>485 · Full Work Rights · Available Now</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('companies', this)">Companies <span class="badge">16</span></button>
+  <button class="tab" onclick="switchTab('scripts', this)">Scripts <span class="badge">3</span></button>
+  <button class="tab" onclick="switchTab('replies', this)">Replies <span class="badge">3</span></button>
+  <button class="tab" onclick="switchTab('warmup', this)">Warm Up <span class="badge">4</span></button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- COMPANIES PANEL -->
+  <div class="panel active" id="panel-companies">
+    <div class="co-sidebar">
+      <div class="sidebar-section-label">Priority First</div>
+      <div class="sidebar-featured" id="sb-tasnetworks" onclick="showCompany('tasnetworks')">
+        <div class="sf-eyebrow">Warm Contact · Priority 1</div>
+        <div class="sf-name">TasNetworks</div>
+        <div class="sf-sub">State utility, largest IT infrastructure employer in Hobart</div>
+      </div>
+
+      <div class="sidebar-section-label">Tier 1</div>
+      <div class="sidebar-item t1" id="sb-mystate" onclick="showCompany('mystate')">
+        <div class="si-num">1</div>
+        <div class="si-info"><div class="si-name">MyState Bank</div><div class="si-sector">Regional Banking</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-dcds" onclick="showCompany('dcds')">
+        <div class="si-num">2</div>
+        <div class="si-info"><div class="si-name">Dept. of Corporate &amp; Digital Services</div><div class="si-sector">State Government ICT</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-datacom" onclick="showCompany('datacom')">
+        <div class="si-num">3</div>
+        <div class="si-info"><div class="si-name">Datacom</div><div class="si-sector">Managed IT Services</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-telstra" onclick="showCompany('telstra')">
+        <div class="si-num">4</div>
+        <div class="si-info"><div class="si-name">Telstra</div><div class="si-sector">Telecommunications</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-fujitsu" onclick="showCompany('fujitsu')">
+        <div class="si-num">5</div>
+        <div class="si-info"><div class="si-name">Fujitsu Australia</div><div class="si-sector">Managed IT Services</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-dxc" onclick="showCompany('dxc')">
+        <div class="si-num">6</div>
+        <div class="si-info"><div class="si-name">DXC Technology</div><div class="si-sector">IT Services</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-cybercx" onclick="showCompany('cybercx')">
+        <div class="si-num">7</div>
+        <div class="si-info"><div class="si-name">CyberCX</div><div class="si-sector">Cyber Security</div></div>
+      </div>
+      <div class="sidebar-item t1" id="sb-omni" onclick="showCompany('omni')">
+        <div class="si-num">8</div>
+        <div class="si-info"><div class="si-name">Omni IT</div><div class="si-sector">IT Support &amp; Services</div></div>
+      </div>
+
+      <div class="sidebar-section-label">Tier 2</div>
+      <div class="sidebar-item t2" id="sb-nbn" onclick="showCompany('nbn')">
+        <div class="si-num">9</div>
+        <div class="si-info"><div class="si-name">nbn co</div><div class="si-sector">Broadband Infrastructure</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-dialog" onclick="showCompany('dialog')">
+        <div class="si-num">10</div>
+        <div class="si-info"><div class="si-name">Dialog IT</div><div class="si-sector">IT Consulting</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-arsingh" onclick="showCompany('arsingh')">
+        <div class="si-num">11</div>
+        <div class="si-info"><div class="si-name">Arsingh Consulting</div><div class="si-sector">IT Consulting TAS</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-unitas" onclick="showCompany('unitas')">
+        <div class="si-num">12</div>
+        <div class="si-info"><div class="si-name">Unitas Global</div><div class="si-sector">Managed Cloud Services</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-fortinet" onclick="showCompany('fortinet')">
+        <div class="si-num">13</div>
+        <div class="si-info"><div class="si-name">Fortinet</div><div class="si-sector">Network Security</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-utas" onclick="showCompany('utas')">
+        <div class="si-num">14</div>
+        <div class="si-info"><div class="si-name">University of Tasmania</div><div class="si-sector">Higher Education ICT</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-aws" onclick="showCompany('aws')">
+        <div class="si-num">15</div>
+        <div class="si-info"><div class="si-name">Amazon Web Services</div><div class="si-sector">Cloud Infrastructure</div></div>
+      </div>
+      <div class="sidebar-item t2" id="sb-rhipe" onclick="showCompany('rhipe')">
+        <div class="si-num">16</div>
+        <div class="si-info"><div class="si-name">Rhipe (Crayon)</div><div class="si-sector">Cloud Solutions</div></div>
+      </div>
+    </div>
+
+    <div class="co-detail" id="co-detail">
+
+      <!-- DEFAULT STATE -->
+      <div id="detail-default" style="display:flex;align-items:center;justify-content:center;height:100%;flex-direction:column;gap:12px;">
+        <div style="font-family:var(--serif);font-size:32px;color:var(--cream4);">Select a company</div>
+        <div style="font-family:var(--mono);font-size:10px;color:var(--cream3);letter-spacing:1px;">16 targets loaded</div>
+      </div>
+
+      <!-- TASNETWORKS -->
+      <div class="co-detail-view" id="detail-tasnetworks">
+        <div class="co-tier-eye featured">Warm Contact · Priority 1</div>
+        <div class="co-company-name">TasNetworks</div>
+        <div class="co-sector">Electricity Transmission and Distribution · Hobart, TAS</div>
+        <div class="co-numbers">
+          <div class="num-pill">18 months forensic investigation work</div>
+          <div class="num-pill">1,000+ end users per shift</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>ICT Support Officer</li>
+              <li>Network Operations Analyst</li>
+              <li>Junior Network Engineer</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card featured">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">TasNetworks runs critical infrastructure where network outages have real-world consequences, making your forensics background a genuine differentiator rather than a bonus. Search for the ICT Infrastructure Manager or Network Operations Lead and lead with your AWS capstone and incident response experience from DNA Recruitment.</div>
+        </div>
+      </div>
+
+      <!-- MYSTATE -->
+      <div class="co-detail-view" id="detail-mystate">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">MyState Bank</div>
+        <div class="co-sector">Regional Banking · Hobart, TAS</div>
+        <div class="co-numbers">
+          <div class="num-pill">AWS VPC, EC2, IAM capstone deployed</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>IT Support Analyst</li>
+              <li>Network Security Analyst</li>
+              <li>Desktop Support Engineer</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">B</div>
+            <div class="co-tmpl-name">Operations Leader Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">MyState Bank is headquartered in Hobart and runs a full IT operation supporting branch and digital banking, so they hire locally for support and security roles. Find the Head of Technology or IT Operations Manager and frame your Windows Server and Active Directory experience against the access control requirements banks run.</div>
+        </div>
+      </div>
+
+      <!-- DCDS -->
+      <div class="co-detail-view" id="detail-dcds">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">Dept. of Corporate &amp; Digital Services</div>
+        <div class="co-sector">State Government ICT · Hobart, TAS</div>
+        <div class="co-numbers">
+          <div class="num-pill">Windows Server AD configured across branches</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>ICT Support Officer</li>
+              <li>Junior Network Officer</li>
+              <li>Service Desk Analyst</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">DCDS provides ICT shared services for all Tasmanian Government agencies, so they hire regularly for support and network roles and actively look for candidates with full Australian work rights. Find the ICT Recruitment contact or IT Operations Manager and lead with your network security qualification and your Active Directory experience.</div>
+        </div>
+      </div>
+
+      <!-- DATACOM -->
+      <div class="co-detail-view" id="detail-datacom">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">Datacom</div>
+        <div class="co-sector">Managed IT Services · Australia-wide with TAS presence</div>
+        <div class="co-numbers">
+          <div class="num-pill">1,000+ end users coordinated per shift</div>
+          <div class="num-pill">Zabbix network monitoring deployed</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Network Support Engineer</li>
+              <li>SOC Analyst</li>
+              <li>Service Desk Engineer</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Datacom runs managed infrastructure for government and enterprise clients across Australia including Tasmania, which means consistent demand for network support and SOC roles at the entry level. Find the Team Lead for Managed Services and lead with your Zabbix monitoring experience and your forensics background as a differentiator for SOC work.</div>
+        </div>
+      </div>
+
+      <!-- TELSTRA -->
+      <div class="co-detail-view" id="detail-telstra">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">Telstra</div>
+        <div class="co-sector">Telecommunications · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">Cisco LAN/WAN troubleshooting</div>
+          <div class="num-pill">AWS VPC and VPN configured</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>NOC Analyst</li>
+              <li>Network Support Engineer</li>
+              <li>Field Network Technician</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Telstra's NOC and network support teams hire nationally and accept remote or regional candidates, making Hobart-based candidates viable for roles that are not always listed locally. Find the NOC Team Lead or Network Operations Manager and lead with your Cisco background and your CCNA in progress as a signal you are building toward their certification requirements.</div>
+        </div>
+      </div>
+
+      <!-- FUJITSU -->
+      <div class="co-detail-view" id="detail-fujitsu">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">Fujitsu Australia</div>
+        <div class="co-sector">Managed IT Services · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">L1 and L2 support experience</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Desktop Support Engineer</li>
+              <li>IT Support Engineer</li>
+              <li>Service Desk Analyst</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">B</div>
+            <div class="co-tmpl-name">Operations Leader Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Fujitsu delivers end-user computing and managed services to government and financial clients across Australia, hiring regularly for L1 and L2 support roles where your Windows Server and incident response background applies directly. Find the Service Delivery Manager and lead with your operational support experience at DNA Recruitment alongside your network security credentials.</div>
+        </div>
+      </div>
+
+      <!-- DXC -->
+      <div class="co-detail-view" id="detail-dxc">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">DXC Technology</div>
+        <div class="co-sector">IT Services and Managed Infrastructure · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">Windows Server and AD administered</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>IT Support Analyst</li>
+              <li>Network Support Engineer</li>
+              <li>Service Desk Specialist</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">B</div>
+            <div class="co-tmpl-name">Operations Leader Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">DXC runs large-scale IT contracts for government and enterprise clients and hires at entry level across network and desktop support roles nationally. Find the Talent Acquisition Partner or Service Desk Manager and lead with your combination of Windows Server administration and high-volume incident coordination, both of which map to their client service delivery model.</div>
+        </div>
+      </div>
+
+      <!-- CYBERCX -->
+      <div class="co-detail-view" id="detail-cybercx">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">CyberCX</div>
+        <div class="co-sector">Cyber Security Services · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">18 months forensic investigation work</div>
+          <div class="num-pill">FTK Imager, Autopsy, Volatility</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Graduate SOC Analyst</li>
+              <li>Cyber Security Analyst</li>
+              <li>Security Operations Analyst</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">CyberCX is Australia's largest pure-play cyber security firm and runs graduate intake programs for SOC analysts, making your forensics background and network security Master's directly relevant rather than adjacent. Find the Talent Acquisition contact for Graduate Programs or the SOC Manager and lead with your digital forensics traineeship and the specific tools you have already used in live investigation work.</div>
+        </div>
+      </div>
+
+      <!-- OMNI IT -->
+      <div class="co-detail-view" id="detail-omni">
+        <div class="co-tier-eye t1">Tier 1</div>
+        <div class="co-company-name">Omni IT</div>
+        <div class="co-sector">IT Support and Services · Hobart, TAS</div>
+        <div class="co-numbers">
+          <div class="num-pill">Cisco, Mikrotik firewall experience</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>IT Support Technician</li>
+              <li>Junior Network Engineer</li>
+              <li>Help Desk Analyst</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">C</div>
+            <div class="co-tmpl-name">Peer Referral Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t1">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Omni IT is a Hobart-based managed service provider working with Tasmanian SMEs, which means they hire locally and often prefer candidates who know the regional market. Reach out to the owner or senior engineer directly, mention your Hobart location, and frame your Cisco and Mikrotik experience as exactly what a regional MSP needs for day-to-day client support.</div>
+        </div>
+      </div>
+
+      <!-- NBN -->
+      <div class="co-detail-view" id="detail-nbn">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">nbn co</div>
+        <div class="co-sector">Broadband Infrastructure · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">Network monitoring with Zabbix</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Network Support Analyst</li>
+              <li>NOC Technician</li>
+              <li>Field Network Technician</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">nbn co maintains field and network operations roles in Tasmania and your Zabbix monitoring and Cisco experience maps directly to their NOC requirements. Find the Network Operations Manager and lead with your monitoring and alerting experience as the entry point.</div>
+        </div>
+      </div>
+
+      <!-- DIALOG -->
+      <div class="co-detail-view" id="detail-dialog">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">Dialog IT</div>
+        <div class="co-sector">IT Consulting · Melbourne and National</div>
+        <div class="co-numbers">
+          <div class="num-pill">AWS, Windows Server, AD deployed</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>IT Consultant (Graduate)</li>
+              <li>Cloud Support Engineer</li>
+              <li>Network Support Consultant</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">B</div>
+            <div class="co-tmpl-name">Operations Leader Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Dialog places graduate consultants with enterprise and government clients and hires people with AWS and Windows Server experience for cloud and infrastructure support roles. Find the Practice Lead or Talent team and lead with your full AWS capstone build as the evidence of hands-on cloud work.</div>
+        </div>
+      </div>
+
+      <!-- ARSINGH -->
+      <div class="co-detail-view" id="detail-arsingh">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">Arsingh Consulting</div>
+        <div class="co-sector">IT Consulting · Hobart, TAS</div>
+        <div class="co-numbers">
+          <div class="num-pill">Cisco, Mikrotik, PowerShell, Bash</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>IT Support Technician</li>
+              <li>Network Engineer (Junior)</li>
+              <li>IT Systems Administrator</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">C</div>
+            <div class="co-tmpl-name">Peer Referral Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Arsingh is a small Tasmanian IT consultancy and the kind of firm where your Cisco, Mikrotik and scripting experience translates directly into daily client work. Direct outreach to the principal is more effective than applying through SEEK at this size.</div>
+        </div>
+      </div>
+
+      <!-- UNITAS -->
+      <div class="co-detail-view" id="detail-unitas">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">Unitas Global</div>
+        <div class="co-sector">Managed Cloud Services · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">AWS VPC, EC2, IAM, VPN configured</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Cloud Support Engineer</li>
+              <li>Network Operations Analyst</li>
+              <li>Infrastructure Support Specialist</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Unitas manages cloud infrastructure for mid-market clients and hires engineers with hands-on AWS and networking experience. Lead with your full AWS capstone build including VPC, EC2, IAM and VPN and position it as infrastructure you built and tested rather than followed from a course.</div>
+        </div>
+      </div>
+
+      <!-- FORTINET -->
+      <div class="co-detail-view" id="detail-fortinet">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">Fortinet</div>
+        <div class="co-sector">Network Security · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">Firewall, VPN, Mikrotik experience</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Network Security Engineer (Graduate)</li>
+              <li>Technical Support Engineer</li>
+              <li>Security Solutions Analyst</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">A</div>
+            <div class="co-tmpl-name">Decision-Maker Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Fortinet hires entry-level technical support and security engineers with network security qualifications and your Master's in Network Security combined with firewall and Mikrotik experience makes you a relevant candidate. Find the ANZ Talent team and frame your forensics background as a differentiator for their security-focused roles.</div>
+        </div>
+      </div>
+
+      <!-- UTAS -->
+      <div class="co-detail-view" id="detail-utas">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">University of Tasmania</div>
+        <div class="co-sector">Higher Education ICT · Hobart, TAS</div>
+        <div class="co-numbers">
+          <div class="num-pill">Windows Server AD, access control</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>IT Support Officer</li>
+              <li>ICT Systems Analyst</li>
+              <li>Desktop Support Technician</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">B</div>
+            <div class="co-tmpl-name">Operations Leader Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">UTAS runs a large in-house ICT operation supporting thousands of students and staff and hires locally for support and systems roles. Your Hobart location and immediate availability are real advantages here, and your Windows Server and Active Directory experience maps to their access control and systems support needs.</div>
+        </div>
+      </div>
+
+      <!-- AWS -->
+      <div class="co-detail-view" id="detail-aws">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">Amazon Web Services</div>
+        <div class="co-sector">Cloud Infrastructure · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">AWS VPC, EC2, IAM, VPN capstone build</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Cloud Support Engineer</li>
+              <li>Solutions Architect Associate</li>
+              <li>Technical Support Associate</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">C</div>
+            <div class="co-tmpl-name">Peer Referral Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">AWS hires Cloud Support Engineers at graduate level and your hands-on capstone deploying VPC, EC2, IAM, and Windows Server puts you ahead of most applicants who only have course exposure. Use Template C to find a peer in the ANZ Cloud Support team and ask about the pathway before applying directly.</div>
+        </div>
+      </div>
+
+      <!-- RHIPE -->
+      <div class="co-detail-view" id="detail-rhipe">
+        <div class="co-tier-eye t2">Tier 2</div>
+        <div class="co-company-name">Rhipe (Crayon)</div>
+        <div class="co-sector">Cloud Solutions Distribution · National</div>
+        <div class="co-numbers">
+          <div class="num-pill">AWS, Windows Server, AD, PowerShell</div>
+        </div>
+        <div class="co-meta">
+          <div class="co-meta-block">
+            <label>Find on LinkedIn</label>
+            <ul class="titles">
+              <li>Cloud Technical Specialist</li>
+              <li>Solutions Engineer (Graduate)</li>
+              <li>Technical Account Coordinator</li>
+            </ul>
+          </div>
+          <div class="co-meta-block">
+            <label>Use Template</label>
+            <div class="co-tmpl-letter">B</div>
+            <div class="co-tmpl-name">Operations Leader Outreach</div>
+          </div>
+        </div>
+        <div class="co-context-card t2">
+          <div class="co-context-label">Context</div>
+          <div class="co-context-body">Rhipe, now part of Crayon, distributes cloud solutions including Microsoft and AWS to Australian partners and hires technical graduates with hands-on cloud experience. Your AWS and Windows Server background combined with your PowerShell scripting gives you a real technical foundation for their solutions and support roles.</div>
+        </div>
+      </div>
+
+    </div><!-- co-detail -->
+  </div><!-- panel-companies -->
+
+  <!-- SCRIPTS PANEL -->
+  <div class="panel" id="panel-scripts">
+    <div class="scripts-head">
+      <div class="scripts-title">Approved <em>Scripts</em></div>
+      <div class="scripts-sub">One connection note. Three DM templates. Use one per contact, not all three.</div>
+      <div class="tmpl-choices">
+        <div class="tmpl-choice active" onclick="switchTemplate('a', this)">
+          <div class="tc-letter">A</div>
+          <div class="tc-name">Template A</div>
+          <div class="tc-for">IT Manager / Network Lead</div>
+        </div>
+        <div class="tmpl-choice" onclick="switchTemplate('b', this)">
+          <div class="tc-letter">B</div>
+          <div class="tc-name">Template B</div>
+          <div class="tc-for">Operations / Service Delivery</div>
+        </div>
+        <div class="tmpl-choice" onclick="switchTemplate('c', this)">
+          <div class="tc-letter">C</div>
+          <div class="tc-name">Template C</div>
+          <div class="tc-for">Peer for Referral</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scripts-body">
+      <div class="conn-strip">
+        <div class="conn-strip-left">
+          <div class="conn-label">Connection Note , Always Send This First</div>
+          <div class="conn-chars">Under 280 characters</div>
+          <div class="conn-text" id="conn-body">Hi [First Name], I'm a network security postgraduate with hands-on AWS and Active Directory experience, plus a background in digital forensics. I'd love to connect and learn more about how your team approaches network security and IT support.</div>
+        </div>
+        <button class="copy-btn" id="conn-btn" onclick="copyEl('conn-body','conn-btn')">Copy</button>
+      </div>
+
+      <!-- TEMPLATE A -->
+      <div class="tmpl-panel active" id="tmpl-panel-a">
+        <div class="tmpl-card">
+          <div class="tmpl-card-head">
+            <div class="tmpl-card-head-left">Template A · IT Manager / Network Lead</div>
+          </div>
+          <div class="tmpl-card-body" id="tmpl-body-a">Hi [First Name],
+
+I'm a recent network security postgraduate based in Hobart with full Australian working rights, available now.
+
+My capstone at CQUniversity was a full multi-branch AWS build: VPCs with public and private subnets, EC2 on Windows and Linux, IAM scoped to least privilege, and Active Directory managing access across the branches. I also spent 18 months as a digital forensics examiner, reading Windows event logs and tracing what actually happened on a system after the fact.
+
+That combination of building networks and investigating them afterwards is not something most entry-level candidates bring together.
+
+I'm looking for network support, NOC, or IT support roles around Hobart and am open to remote work. If your team has any openings coming up or you know someone I should speak to, I'd genuinely appreciate a few minutes of your time.
+
+Happy to send a resume whenever is convenient.
+
+Upen Patel</div>
+          <div class="tmpl-card-foot">
+            <div class="tmpl-word-count">~130 words</div>
+            <button class="copy-btn" id="tmpl-btn-a" onclick="copyEl('tmpl-body-a','tmpl-btn-a')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE B -->
+      <div class="tmpl-panel" id="tmpl-panel-b">
+        <div class="tmpl-card">
+          <div class="tmpl-card-head">
+            <div class="tmpl-card-head-left">Template B · Operations / Service Delivery Leader</div>
+          </div>
+          <div class="tmpl-card-body" id="tmpl-body-b">Hi [First Name],
+
+I'm a network security postgraduate in Hobart with full working rights, available immediately.
+
+I spent two years handling real-time incident coordination for over 1,000 end users per shift, so I know what it means to keep service running under pressure. Alongside that I built out a full AWS and Active Directory infrastructure for my capstone project and spent 18 months doing digital forensics, which means I can troubleshoot from the infrastructure level down.
+
+I'm looking for entry-level roles in IT support, desktop support, or network operations where that combination is useful.
+
+If you have anything coming up or can point me in the right direction, I'd appreciate it.
+
+Upen Patel</div>
+          <div class="tmpl-card-foot">
+            <div class="tmpl-word-count">~120 words</div>
+            <button class="copy-btn" id="tmpl-btn-b" onclick="copyEl('tmpl-body-b','tmpl-btn-b')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEMPLATE C -->
+      <div class="tmpl-panel" id="tmpl-panel-c">
+        <div class="tmpl-card">
+          <div class="tmpl-card-head">
+            <div class="tmpl-card-head-left">Template C · Peer Outreach for Referral</div>
+          </div>
+          <div class="tmpl-card-body" id="tmpl-body-c">Hi [First Name],
+
+I came across your profile while looking into [Company] and noticed your background in network and security work.
+
+I'm finishing a Master's in Network Security and looking to move into my first IT role in Hobart. I built out a full AWS environment for my capstone and spent time doing forensic investigation work before that, so I have a slightly different path than most entry-level candidates.
+
+I'm not asking for anything formal. I'm just curious how you ended up in your current role and what actually matters when teams are evaluating someone at my stage.
+
+Happy to keep it to a short message exchange if that works better.
+
+Upen</div>
+          <div class="tmpl-card-foot">
+            <div class="tmpl-word-count">~118 words</div>
+            <button class="copy-btn" id="tmpl-btn-c" onclick="copyEl('tmpl-body-c','tmpl-btn-c')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- scripts-body -->
+  </div><!-- panel-scripts -->
+
+  <!-- REPLIES PANEL -->
+  <div class="panel" id="panel-replies">
+    <div class="replies-scroll">
+      <div class="replies-title">Reply <em>Scenarios</em></div>
+      <div class="replies-sub">Three situations. One response each. Under 70 words. Copy and send.</div>
+
+      <div class="reply-card">
+        <div class="reply-head">
+          <span class="reply-num">01</span>
+          <span class="reply-situation">They ask for your resume or more information</span>
+        </div>
+        <div class="reply-body" id="reply-body-1">Thanks for getting back to me. I've attached my resume.
+
+The short version: Master's in Network Security from CQUniversity, capstone AWS build covering VPC, EC2, IAM and Active Directory, and 18 months of digital forensics work using FTK Imager, Wireshark and Autopsy. Full working rights, based in Hobart, available immediately.
+
+Happy to jump on a call if that's easier.</div>
+        <div class="reply-foot">
+          <button class="copy-btn" id="reply-btn-1" onclick="copyEl('reply-body-1','reply-btn-1')">Copy</button>
+        </div>
+      </div>
+
+      <div class="reply-card">
+        <div class="reply-head">
+          <span class="reply-num">02</span>
+          <span class="reply-situation">They say not right now or nothing available</span>
+        </div>
+        <div class="reply-body" id="reply-body-2">Completely understand. I appreciate you taking the time to reply.
+
+Would it be okay if I checked back in a couple of months? I'm also open to any referrals if someone else in your network comes to mind. Either way, good to have connected.</div>
+        <div class="reply-foot">
+          <button class="copy-btn" id="reply-btn-2" onclick="copyEl('reply-body-2','reply-btn-2')">Copy</button>
+        </div>
+      </div>
+
+      <div class="reply-card">
+        <div class="reply-head">
+          <span class="reply-num">03</span>
+          <span class="reply-situation">Good exchange then silence for 7-plus days</span>
+        </div>
+        <div class="reply-body" id="reply-body-3">Hi [First Name], just following up on our conversation from last week.
+
+I'm still actively looking for network support or IT roles in Hobart and wanted to check if anything has changed on your end. No pressure if the timing still doesn't work.
+
+Thanks again for the chat.</div>
+        <div class="reply-foot">
+          <button class="copy-btn" id="reply-btn-3" onclick="copyEl('reply-body-3','reply-btn-3')">Copy</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WARM UP PANEL -->
+  <div class="panel" id="panel-warmup">
+    <div class="warmup-inner">
+
+      <!-- Card 1: What to comment on -->
+      <div class="wu-card">
+        <div class="wu-card-head">
+          <div class="wu-card-title">What to Comment On</div>
+        </div>
+        <div class="wu-card-body">
+          <div class="wu-item"><div class="wu-dot"></div><div>Posts from IT managers and network leads at Tasmanian companies sharing observations about network reliability, outages, or security incidents in critical infrastructure</div></div>
+          <div class="wu-item"><div class="wu-dot"></div><div>SOC or security analysts posting about forensics tools, log analysis techniques, or threat detection stories where your FTK Imager and Autopsy experience is directly relevant</div></div>
+          <div class="wu-item"><div class="wu-dot"></div><div>AWS practitioners sharing architecture posts, especially VPC, IAM, or multi-branch network designs where you can add a specific observation from your capstone build</div></div>
+          <div class="wu-item"><div class="wu-dot"></div><div>Hobart and Tasmanian tech community posts about graduate hiring, ICT skills gaps, or remote work in regional markets</div></div>
+          <div class="wu-item"><div class="wu-dot"></div><div>CCNA study and networking certification posts where you can contribute or ask a specific, genuine question that shows you are actively working toward the credential</div></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Keywords -->
+      <div class="wu-card">
+        <div class="wu-card-head">
+          <div class="wu-card-title">Search Keywords</div>
+        </div>
+        <div class="wu-card-body">
+          <div class="kw-row"><span class="kw-text">network security engineer hobart</span><button class="copy-btn" style="padding:4px 10px;font-size:8px;" onclick="copyKw(this,'network security engineer hobart')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">SOC analyst tasmania hiring</span><button class="copy-btn" style="padding:4px 10px;font-size:8px;" onclick="copyKw(this,'SOC analyst tasmania hiring')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">digital forensics australia entry level</span><button class="copy-btn" style="padding:4px 10px;font-size:8px;" onclick="copyKw(this,'digital forensics australia entry level')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">AWS cloud support engineer graduate</span><button class="copy-btn" style="padding:4px 10px;font-size:8px;" onclick="copyKw(this,'AWS cloud support engineer graduate')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">NOC analyst managed services australia</span><button class="copy-btn" style="padding:4px 10px;font-size:8px;" onclick="copyKw(this,'NOC analyst managed services australia')">Copy</button></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Good vs Bad -->
+      <div class="wu-card">
+        <div class="wu-card-head">
+          <div class="wu-card-title">Good vs Bad Comment</div>
+        </div>
+        <div class="wu-card-body">
+          <div class="good-bad">
+            <div class="gb-col bad">
+              <div class="gb-label">Bad</div>
+              <div class="gb-text">Great post! Really insightful. I'm also learning about network security and hope to get a job in this field soon.</div>
+            </div>
+            <div class="gb-col good">
+              <div class="gb-label">Good</div>
+              <div class="gb-text">During my forensics traineeship, the first thing we checked after any incident was the Windows event log for lateral movement. The IAM audit logs you mentioned work the same way. What tool are you using to correlate across both?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: AI Prompt -->
+      <div class="wu-card">
+        <div class="wu-card-head">
+          <div class="wu-card-title">Personalised AI Prompt</div>
+          <button class="copy-btn" id="ai-btn" onclick="copyEl('ai-prompt','ai-btn')">Copy</button>
+        </div>
+        <div class="wu-card-body">
+          <div class="ai-prompt-block" id="ai-prompt">You are writing a LinkedIn comment in the voice of Upen Patel, a network security postgraduate based in Hobart, Tasmania. Upen has a Master's in Network Security from CQUniversity, where he built a full multi-branch AWS environment including VPC, EC2, IAM and Active Directory as his capstone. Before his Master's he spent 18 months as a digital forensics examiner using FTK Imager, Autopsy, Wireshark and Volatility in corporate investigation work. He is currently pursuing his CCNA.
+
+His voice is direct and specific. He does not say "great post" or use filler openers. He makes observations from experience, asks genuine technical questions, or shares a short insight from his own work that is directly relevant to what the post is about. He does not mention job searching in comments.
+
+Post to comment on: [paste the post here]
+
+Write a comment of 3 to 5 sentences that sounds like Upen wrote it himself, using something from his actual background that is relevant to this specific post.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- main -->
+
+<script>
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+function showCompany(slug) {
+  document.querySelectorAll('.co-detail-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item, .sidebar-featured').forEach(i => i.classList.remove('active'));
+  document.getElementById('detail-default').style.display = 'none';
+  document.getElementById('detail-' + slug).classList.add('active');
+  document.getElementById('sb-' + slug).classList.add('active');
+  document.getElementById('co-detail').scrollTop = 0;
+}
+
+function switchTemplate(id, el) {
+  document.querySelectorAll('.tmpl-choice').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tmpl-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tmpl-panel-' + id).classList.add('active');
+}
+
+function copyEl(bodyId, btnId) {
+  const text = document.getElementById(bodyId).textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(btnId);
+    const orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function copyKw(el, text) {
+  navigator.clipboard.writeText(text);
+  const orig = el.textContent;
+  el.textContent = 'Done';
+  setTimeout(() => { el.textContent = orig; }, 1500);
+}
+</script>
+</body>
+</html>
